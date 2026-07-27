@@ -1,0 +1,24 @@
+# Binaries
+/status-brief
+/bin/
+/dist/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Go
+*.test
+*.out
+/vendor/
+
+# Local state
+*.db
+*.db-shm
+*.db-wal
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store

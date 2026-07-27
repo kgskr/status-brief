@@ -1,0 +1,33 @@
+# Slack app manifest for status-brief.
+# Create the app at https://api.slack.com/apps → "Create New App" → "From a manifest".
+#
+# After creating the app:
+#   1. Basic Information → App-Level Tokens → Generate Token
+#      with scope `connections:write`  →  SLACK_APP_TOKEN (xapp-...)
+#   2. Install App to Workspace
+#      OAuth & Permissions → Bot User OAuth Token  →  SLACK_BOT_TOKEN (xoxb-...)
+#   3. Invite the bot to both channels: /invite @status-brief
+display_information:
+  name: status-brief
+  description: Summarizes service status alerts with an LLM and re-posts them
+  background_color: "#1a1a2e"
+features:
+  bot_user:
+    display_name: status-brief
+    always_online: true
+oauth_config:
+  scopes:
+    bot:
+      - channels:history # read messages in public source channel
+      - groups:history   # read messages if the source channel is private
+      - chat:write       # post summaries to the target channel
+settings:
+  event_subscriptions:
+    bot_events:
+      - message.channels # messages in public channels the bot is in
+      - message.groups   # messages in private channels the bot is in
+  interactivity:
+    is_enabled: false
+  org_deploy_enabled: false
+  socket_mode_enabled: true
+  token_rotation_enabled: false
