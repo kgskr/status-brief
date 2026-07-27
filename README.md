@@ -41,6 +41,13 @@ docker build -t status-brief .
 docker run --env-file .env status-brief
 ```
 
+GHCR에 게시된 버전:
+
+```bash
+docker pull ghcr.io/kgskr/status-brief:0.0.1
+docker run --env-file .env ghcr.io/kgskr/status-brief:0.0.1
+```
+
 ## 환경변수
 
 | 변수 | 필수 | 기본값 | 설명 |
@@ -141,6 +148,22 @@ go build ./...
 go vet ./...
 go test ./...
 ```
+
+### CI/CD와 릴리스
+
+- Pull request와 `main` 브랜치 푸시마다 Go 포맷, 모듈 무결성, vet, race test, build, 컨테이너 빌드를 검사합니다.
+- `vX.Y.Z` 형식의 GitHub Release를 **Publish**하면 `linux/amd64`와 `linux/arm64` 이미지를 `ghcr.io/kgskr/status-brief`에 게시합니다.
+- 안정 버전에는 `v0.0.1`, `0.0.1`, `0.0`, `latest` 태그가 붙습니다. `v1.2.3`부터는 `1`과 같은 major 태그도 추가됩니다.
+- prerelease에는 `latest` 태그를 붙이지 않습니다.
+- 게시된 이미지에는 GitHub Actions 기반 build provenance attestation이 생성됩니다.
+
+```bash
+git tag v0.0.1
+git push origin v0.0.1
+gh release create v0.0.1 --generate-notes
+```
+
+태그 푸시만으로는 이미지를 게시하지 않습니다. 마지막 `gh release create`로 GitHub Release가 공개되어야 CD가 실행됩니다.
 
 ```
 cmd/status-brief/     조립(wiring), 시그널 처리, graceful shutdown
